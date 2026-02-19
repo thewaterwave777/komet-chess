@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Komet Chess</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <script defer src="scripts/global.js"></script>
+    <link rel="stylesheet" href="./scripts/cm-chessboard/assets/chessboard.css"/>
+</head>
+<body>
+    <div id="content">
+        <div id="navbar">
+            <a href="#"><img class="logo" alt="Logo" src="assets/images/logosm.png"></a>
+            <a>Puzzles</a>
+            <a>Game Analysis</a>
+            <a>Leaderboards</a>
+            <a>About</a>
+            <button class="sec-btn">Sign Up</button>
+            <button class="prim-btn">Play</button>
+        </div>
+    </div>
+    <div id="hero">
+        <h1>Komet Chess</h1>
+        <p style="margin-top: -10px;">Polished, modern, and serious chess—completely free.</p>
+        <div id="board" style="width: 560px; margin-top: 25px;">
+            <div class="pre-game">
+                <div style="margin-top: 180px;">
+                    <h2>Play Now</h2>
+                    <p>Matchmaking will be based on your skill level;<br>Choose when you press play.</p>
+                    <button class="prim-btn" onclick="toggleSkillForm()">Play</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="blur"><div class="skill-assessment-form"></div></div>
+</body>
+<script type="module">
+    import { Chessboard, BORDER_TYPE } from './scripts/cm-chessboard/src/Chessboard.js';
+    import { FEN } from "./scripts/cm-chessboard/src/Chessboard.js";
+
+    new Chessboard(document.getElementById("board"), {
+        position: FEN.start,
+        assetsUrl: "./scripts/cm-chessboard/assets/",
+        assetsCache: false,
+        style: {
+            cssClass: "black-and-white",
+            pieces: {
+                file: "pieces/gioco.svg"
+            }
+        }
+    })
+</script>
+</html>
